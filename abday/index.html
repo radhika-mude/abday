@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for anshika</title>
+
+<!-- ================================================================
+     HOW TO PERSONALIZE THIS SITE (read this before you touch anything)
+     ================================================================
+     1. PHOTOS: put your images in an /images folder next to this file,
+        named photo1.jpg, photo2.jpg ... photo8.jpg (or edit the paths
+        below in the <section id="lane"> block). Any number of photos
+        works — just copy/paste a .frame block and change the number.
+     2. CAPTIONS: each photo has a handwritten-style caption — edit the
+        text inside each <p class="cap">.
+     3. THE NOTES: scroll to <section id="notes"> and rewrite the four
+        message cards with your own words.
+     4. HER NAME / DATE: search this file for "Anshika" and the date
+        placeholder "XX Month" and swap in the real details.
+     5. Deploy: push this whole folder to a GitHub repo, turn on GitHub
+        Pages (Settings → Pages → deploy from main), and share the
+        yourusername.github.io/reponame link.
+     ================================================================ -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500&family=Caveat:wght@500;600&display=swap');
+
+  :root{
+    --bg: #1c1220;
+    --bg-soft: #2a1b2c;
+    --paper: #f3ead9;
+    --gold: #e7b75f;
+    --rose: #d98a93;
+    --muted: #b79fb0;
+    --ink: #f3e9dc;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .display{ font-family: 'Fraunces', serif; }
+  .hand{ font-family: 'Caveat', cursive; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height: 100svh;
+    position: relative;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 2rem 1.5rem;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(231,183,95,0.08), transparent 60%),
+      var(--bg);
+    overflow:hidden;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, #fff8, transparent),
+      radial-gradient(1.5px 1.5px at 70% 60%, #fff6, transparent),
+      radial-gradient(1px 1px at 40% 80%, #fff5, transparent),
+      radial-gradient(1px 1px at 85% 20%, #fff7, transparent),
+      radial-gradient(1.5px 1.5px at 60% 15%, #fff5, transparent),
+      radial-gradient(1px 1px at 10% 70%, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 90% 85%, #fff5, transparent);
+    background-repeat: repeat;
+    background-size: 500px 500px;
+    opacity:.6;
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    font-size: .7rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  #hero h1{
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-style: italic;
+    font-weight: 500;
+    margin: 0 0 .5rem 0;
+    color: var(--paper);
+  }
+
+  #hero .sub{
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 30ch;
+    margin: 0 auto 3rem auto;
+    line-height: 1.6;
+  }
+
+  /* candle */
+  .candle-wrap{
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    user-select:none;
+  }
+
+  .candle-wrap:focus-visible{ outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 8px; }
+
+  .flame{
+    width: 18px;
+    height: 30px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff6c8 0%, var(--gold) 45%, #d9701c 100%);
+    box-shadow: 0 0 20px 6px rgba(231,183,95,0.55), 0 0 45px 18px rgba(217,138,147,0.18);
+    transform-origin: 50% 100%;
+    animation: flicker 2.4s ease-in-out infinite;
+    margin-bottom: -2px;
+    transition: opacity .5s ease, transform .5s ease;
+  }
+
+  @keyframes flicker{
+    0%,100%{ transform: scaleY(1) rotate(-1deg); }
+    25%{ transform: scaleY(1.06) rotate(1.5deg); }
+    50%{ transform: scaleY(0.94) rotate(-2deg); }
+    75%{ transform: scaleY(1.03) rotate(1deg); }
+  }
+
+  .wick{
+    width: 3px; height: 10px; background: #4a3325; margin-bottom: -1px; z-index: 1;
+  }
+
+  .candle-body{
+    width: 26px;
+    height: 90px;
+    background: linear-gradient(90deg, #7a3b45, #a3505c 40%, #7a3b45);
+    border-radius: 4px 4px 2px 2px;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.25);
+  }
+
+  .smoke{
+    position:absolute;
+    top: -6px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    opacity: 0;
+    filter: blur(1px);
+  }
+
+  .candle-wrap.blown .flame{ opacity: 0; transform: scaleY(0.2); }
+  .candle-wrap.blown .smoke{ animation: smokeRise 1.6s ease-out forwards; }
+
+  @keyframes smokeRise{
+    0%{ opacity:.7; transform: translateY(0) scale(1); }
+    100%{ opacity:0; transform: translateY(-60px) scale(2.4) translateX(10px); }
+  }
+
+  .tap-hint{
+    margin-top: 1.4rem;
+    font-size: .8rem;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+  .candle-wrap.blown .tap-hint{ display:none; }
+
+  .reveal{
+    max-width: 34ch;
+    margin: 2rem auto 0 auto;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .8s ease, transform .8s ease;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--paper);
+  }
+  .reveal.show{ opacity: 1; transform: translateY(0); }
+  .reveal .hand{ color: var(--rose); font-size: 1.5rem; display:block; margin-bottom:.4rem; }
+
+  .scrolldown{
+    position:absolute;
+    bottom: 2rem;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity:.7;
+  }
+
+  /* ---------- MEMORY LANE ---------- */
+  #lane{
+    padding: 6rem 1.5rem 5rem 1.5rem;
+    background: var(--bg-soft);
+  }
+
+  .section-head{
+    text-align:center;
+    margin-bottom: 3.5rem;
+  }
+  .section-head .eyebrow{ margin-bottom: .6rem; }
+  .section-head h2{
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 400;
+    color: var(--paper);
+    margin: 0;
+  }
+
+  .filmstrip{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 2rem 1.6rem;
+    justify-content:center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .frame{
+    background: var(--paper);
+    padding: .8rem .8rem 1.2rem .8rem;
+    width: 220px;
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,0.5);
+    transition: transform .3s ease;
+  }
+  .frame:nth-child(odd){ transform: rotate(-2.5deg); }
+  .frame:nth-child(even){ transform: rotate(2deg); }
+  .frame:hover{ transform: rotate(0deg) translateY(-6px) scale(1.03); z-index:2; }
+
+  .frame .photo{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #4a3140, #7a4a55);
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: rgba(255,255,255,0.35);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .frame .cap{
+    font-family: 'Caveat', cursive;
+    color: #3a2a2f;
+    font-size: 1.3rem;
+    text-align:center;
+    margin: .6rem 0 0 0;
+    line-height: 1.1;
+  }
+
+  /* ---------- NOTES ---------- */
+  #notes{
+    padding: 6rem 1.5rem;
+    background: var(--bg);
+  }
+
+  .notes-grid{
+    max-width: 900px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+  }
+  @media (max-width: 640px){ .notes-grid{ grid-template-columns: 1fr; } }
+
+  .note{
+    background: var(--bg-soft);
+    border-left: 3px solid var(--rose);
+    padding: 1.6rem 1.6rem;
+    border-radius: 2px;
+  }
+  .note h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin: 0 0 .6rem 0;
+    font-size: 1.15rem;
+  }
+  .note p{
+    margin:0;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: .95rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 4rem 1.5rem 3rem 1.5rem;
+    text-align:center;
+    background: var(--bg-soft);
+  }
+  footer .hand{
+    font-size: 2rem;
+    color: var(--rose);
+  }
+  footer .sign{
+    margin-top: .6rem;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* confetti */
+  .confetti{
+    position: fixed;
+    top: -10px;
+    width: 8px; height: 14px;
+    opacity: 0.9;
+    pointer-events:none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="stars"></div>
+  <div class="eyebrow">a small corner of the internet, just for you</div>
+  <h1>happy birthday, anshika</h1>
+  <p class="sub">before the photos and the notes — one candle, one wish. tap it.</p>
+
+  <div class="candle-wrap" id="candle" tabindex="0" role="button" aria-label="Blow out the candle">
+    <div class="flame" id="flame"></div>
+    <div class="smoke" id="smoke"></div>
+    <div class="wick"></div>
+    <div class="candle-body"></div>
+    <div class="tap-hint">tap the flame</div>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <span class="hand">the wish —</span>
+    <!-- EDIT ME: this is the first thing she reads after "blowing out" the candle -->
+    another year of you baby — loud laughs, longer talks, and all the small ordinary
+    days that somehow never feel ordinary with you in them, its been a long year, but look here we are still the same, unbreakable as always, i love you baby and i always will. happy birthday mere chaand.
+  </div>
+
+  <div class="scrolldown">scroll ↓</div>
+</section>
+
+<section id="lane">
+  <div class="section-head">
+    <div class="eyebrow">memory lane</div>
+    <h2>a few of my favorites</h2>
+  </div>
+
+  <div class="filmstrip">
+    <!-- EDIT ME: replace images/photoN.jpg with your real photos, and rewrite each caption -->
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo1.jpg')">photo 1</div>
+      <p class="cap">the first one</p>
+    </div>
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo2.jpg')">photo 2</div>
+      <p class="cap">that random tuesday</p>
+    </div>
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo3.jpg')">photo 3</div>
+      <p class="cap">you, mid-laugh</p>
+    </div>
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo4.jpg')">photo 4</div>
+      <p class="cap">best day</p>
+    </div>
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo5.jpg')">photo 5</div>
+      <p class="cap">that trip</p>
+    </div>
+    <div class="frame">
+      <div class="photo" style="background-image:url('images/photo6.jpg')">photo 6</div>
+      <p class="cap">just us</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <div class="eyebrow">a few things I mean</div>
+    <h2>notes for you</h2>
+  </div>
+
+  <div class="notes-grid">
+    <!-- EDIT ME: rewrite all four — these are placeholders -->
+    <div class="note">
+      <h3>on your laugh</h3>
+      <p>it is, without competition, my favorite sound. I will always find a reason to try and get it out of you.</p>
+    </div>
+    <div class="note">
+      <h3>on this year</h3>
+      <p>watching you figure things out, get tired, get back up, and keep going — I don't say it enough, but I notice all of it.</p>
+    </div>
+    <div class="note">
+      <h3>on the small stuff</h3>
+      <p>the voice notes, the random photos, the "guess what happened today" — those are the parts I actually look forward to.</p>
+    </div>
+    <div class="note">
+      <h3>on today</h3>
+      <p>no big speech, just — happy birthday. I hope this year is kinder to you than the last, and I hope I get to be there for most of it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="hand">— always</div>
+  <!-- EDIT ME: swap in your name and the real date if you'd like -->
+  <div class="sign">ray</div>
+</footer>
+
+<script>
+  const candle = document.getElementById('candle');
+  const reveal = document.getElementById('reveal');
+  let blown = false;
+
+  function blowOut(){
+    if (blown) return;
+    blown = true;
+    candle.classList.add('blown');
+    reveal.classList.add('show');
+    burstConfetti();
+  }
+
+  candle.addEventListener('click', blowOut);
+  candle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blowOut(); }
+  });
+
+  function burstConfetti(){
+    const colors = ['#e7b75f', '#d98a93', '#f3ead9', '#b79fb0'];
+    const rect = candle.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top;
+
+    for (let i = 0; i < 26; i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = originX + 'px';
+      el.style.top = originY + 'px';
+      el.style.background = colors[i % colors.length];
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(el);
+
+      const angle = (Math.random() * Math.PI) - Math.PI / 2 - Math.PI / 2;
+      const distance = 120 + Math.random() * 220;
+      const dx = Math.cos(angle) * distance + (Math.random() * 100 - 50);
+      const dy = -Math.abs(Math.sin(angle) * distance) - Math.random() * 200;
+      const rot = Math.random() * 720 - 360;
+
+      el.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy * -1}px) rotate(${rot}deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx * 1.3}px, ${window.innerHeight}px) rotate(${rot * 1.5}deg)`, opacity: 0 }
+      ], {
+        duration: 2200 + Math.random() * 800,
+        easing: 'cubic-bezier(.25,.46,.45,.94)'
+      }).onfinish = () => el.remove();
+    }
+  }
+</script>
+
+</body>
+</html>
